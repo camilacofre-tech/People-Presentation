@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Draftea · People Onboarding 2026</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #07051A;
+  --purple: #7B2FBE;
+  --purple2: #9333EA;
+  --purple-light: #A855F7;
+  --purple-bright: #C084FC;
+  --white: #FFFFFF;
+  --gray: #6B6B80;
+  --gray2: #A0A0B4;
+  --card: #0F0C26;
+  --card2: #16103A;
+  --border: #221660;
+  --border2: #3D2A8A;
+  --yellow: #F59E0B;
+  --green: #10B981;
+}
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  font-family: 'Arial Black', 'Helvetica Neue', sans-serif;
+  color: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+.deck { width: 100vw; height: 100vh; position: relative; }
+
+.slide {
+  position: absolute; inset: 0;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.45s ease;
+  display: flex; overflow: hidden;
+}
+.slide.active { opacity: 1; pointer-events: all; }
+
+/* ─── NAVIGATION ─── */
+.nav-dots {
+  position: fixed; bottom: 22px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; gap: 6px; z-index: 200;
+}
+.nav-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--border2); cursor: pointer;
+  border: none; transition: all 0.3s;
+}
+.nav-dot.active { background: var(--purple-light); transform: scale(1.4); }
+.nav-dot:hover { background: var(--purple); }
+
+.slide-counter {
+  position: fixed; bottom: 18px; right: 30px;
+  font-size: 12px; color: var(--gray); z-index: 200;
+  font-family: Arial, sans-serif; letter-spacing: 1px;
+}
+
+.footer-label {
+  position: absolute; bottom: 20px; left: 40px;
+  font-size: 10px; color: var(--gray);
+  letter-spacing: 3px; font-family: Arial, sans-serif;
+  text-transform: uppercase; pointer-events: none;
+}
+
+/* ─── SHARED COMPONENTS ─── */
+.section-tag {
+  display: inline-block;
+  background: rgba(123,47,190,0.12);
+  border: 1px solid rgba(123,47,190,0.4);
+  border-radius: 4px; padding: 4px 12px;
+  font-size: 10px; color: var(--purple-light);
+  letter-spacing: 3px; text-transform: uppercase;
+  font-family: Arial, sans-serif; margin-bottom: 18px;
+}
+
+.slide-title {
+  font-size: 44px; font-weight: 900;
+  line-height: 1.05; color: white;
+  text-transform: uppercase; margin-bottom: 16px;
+}
+.slide-title .accent {
+  background: linear-gradient(90deg, #9333EA, #C084FC);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.slide-body {
+  font-size: 16px; color: var(--gray2);
+  line-height: 1.65; font-family: Arial, sans-serif; font-weight: 400;
+}
+
+.cta-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, #7B2FBE, #9333EA);
+  color: white; text-decoration: none;
+  padding: 13px 26px; border-radius: 50px;
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 1px; margin-top: 22px;
+  transition: all 0.3s; font-family: Arial, sans-serif;
+  text-transform: uppercase;
+}
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(123,47,190,0.5); }
+
+/* ════════════════════════════════════════
+   SLIDE 1 — TITLE
+════════════════════════════════════════ */
+.s1 {
+  background:
+    radial-gradient(ellipse 55% 80% at 14% 50%, rgba(90,18,180,0.38) 0%, transparent 70%),
+    radial-gradient(ellipse 35% 40% at 85% 80%, rgba(40,8,90,0.22) 0%, transparent 60%),
+    var(--bg);
+  flex-direction: row;
+}
+.s1-left {
+  width: 190px; min-width: 190px;
+  background: rgba(4,2,18,0.88);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 30px 16px; gap: 14px; position: relative;
+}
+.s1-logo-name {
+  font-size: 12px; font-weight: 900;
+  color: white; letter-spacing: 4px; text-transform: uppercase;
+}
+.s1-side-dots {
+  position: absolute; bottom: 36px; left: 50%;
+  transform: translateX(-50%); display: flex; gap: 5px;
+}
+.s1-sdot { width: 5px; height: 5px; border-radius: 50%; }
+.s1-right {
+  flex: 1; display: flex; flex-direction: column;
+  justify-content: center; padding: 60px 70px;
+}
+.s1-title {
+  font-size: 68px; font-weight: 900; line-height: 1;
+  color: white; text-transform: uppercase; margin-bottom: 6px;
+}
+.s1-subtitle {
+  font-size: 68px; font-weight: 900; line-height: 1;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #9333EA, #C084FC);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin-bottom: 46px;
+}
+.s1-divider {
+  width: 100%; height: 1px;
+  background: linear-gradient(90deg, var(--purple), transparent);
+  margin-bottom: 38px;
+}
+.s1-stats { display: flex; gap: 14px; flex-wrap: wrap; }
+.stat-box {
+  border: 1px solid var(--border2);
+  border-radius: 8px; padding: 14px 20px;
+  background: rgba(123,47,190,0.06); min-width: 100px;
+}
+.stat-box .sv { font-size: 28px; font-weight: 900; color: var(--purple-light); display: block; line-height: 1; }
+.stat-box.yellow .sv { color: var(--yellow); }
+.stat-box.yellow { border-color: rgba(245,158,11,0.3); }
+.stat-box.green .sv { color: var(--green); }
+.stat-box.green { border-color: rgba(16,185,129,0.3); }
+.stat-box .sl { font-size: 9px; color: var(--gray2); letter-spacing: 2px; text-transform: uppercase; font-family: Arial, sans-serif; margin-top: 4px; }
+
+/* ════════════════════════════════════════
+   SLIDE 2 — AGENDA
+════════════════════════════════════════ */
+.s2 {
+  background:
+    radial-gradient(ellipse at 90% 10%, rgba(100,18,200,0.18) 0%, transparent 55%),
+    var(--bg);
+  flex-direction: column; justify-content: center; padding: 46px 80px;
+}
+.agenda-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-top: 26px; }
+.agenda-section { display: flex; flex-direction: column; gap: 8px; }
+.agenda-section-label { font-size: 9px; color: var(--gray); letter-spacing: 3px; text-transform: uppercase; font-family: Arial, sans-serif; margin-bottom: 4px; }
+.agenda-item {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 14px;
+  cursor: pointer; transition: all 0.22s;
+  text-decoration: none; color: white;
+}
+.agenda-item:hover { border-color: var(--purple-light); background: var(--card2); transform: translateX(3px); }
+.agenda-item.featured { background: rgba(123,47,190,0.15); border-color: var(--purple); }
+.agenda-emoji { font-size: 15px; flex-shrink: 0; }
+.agenda-text { font-size: 13px; font-weight: 700; }
+
+/* ════════════════════════════════════════
+   SLIDE 3 — QUÉ ES DRAFTEA
+════════════════════════════════════════ */
+.s3 {
+  background: radial-gradient(ellipse at 8% 50%, rgba(70,10,150,0.22) 0%, transparent 60%), var(--bg);
+  flex-direction: row; align-items: stretch;
+}
+.s3-left { width: 44%; display: flex; flex-direction: column; justify-content: center; padding: 60px 50px; }
+.bets-tags { display: flex; gap: 8px; margin-bottom: 20px; }
+.bets-tag { padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 900; letter-spacing: 1px; font-family: Arial, sans-serif; }
+.bets-tag.orange { background: #D97706; color: white; }
+.bets-tag.purple-t { background: rgba(123,47,190,0.3); border: 1px solid var(--purple); color: var(--purple-light); }
+.s3-right { width: 56%; display: flex; align-items: center; justify-content: center; padding: 20px 30px 20px 10px; }
+.investors { margin-top: 26px; font-size: 10px; color: var(--gray); letter-spacing: 2px; font-family: Arial, sans-serif; text-transform: uppercase; }
+.investors strong { display: block; margin-top: 6px; color: var(--purple-light); font-size: 14px; letter-spacing: 1px; font-weight: 700; }
+
+/* Phone mockups */
+.phones { display: flex; align-items: flex-end; gap: 10px; }
+.phone {
+  width: 155px; height: 295px; border-radius: 18px; background: #06031A;
+  border: 1px solid #1E0E48; overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+  flex-shrink: 0; position: relative; display: flex; flex-direction: column;
+}
+.phone.center { width: 168px; height: 318px; transform: translateY(-12px); z-index: 2; box-shadow: 0 30px 80px rgba(100,0,220,0.45), 0 0 0 1px #3D1A7A; }
+.phone.side { opacity: 0.82; }
+.phone.left { transform: rotate(-4deg) translateY(18px); }
+.phone.right { transform: rotate(4deg) translateY(18px); }
+.ph-head { background: #0A0320; padding: 7px 10px 5px; border-bottom: 1px solid #18083A; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+.ph-logo { font-size: 8px; font-weight: 900; color: white; letter-spacing: 1px; }
+.ph-bal { font-size: 6.5px; color: #888; font-family: Arial, sans-serif; text-align: right; line-height: 1.3; }
+.ph-tabs { display: flex; padding: 5px 8px 4px; gap: 5px; background: #070215; border-bottom: 1px solid #130630; flex-shrink: 0; }
+.ph-t { font-size: 6.5px; color: #555; font-family: Arial, sans-serif; }
+.ph-t.on { background: var(--purple); color: white; padding: 2px 7px; border-radius: 10px; font-weight: 700; }
+.ph-body { padding: 6px 8px; display: flex; flex-direction: column; gap: 4px; flex: 1; overflow: hidden; }
+.ph-filter { display: flex; gap: 4px; margin-bottom: 3px; }
+.ph-f { font-size: 6px; color: #555; font-family: Arial, sans-serif; padding: 2px 5px; }
+.ph-f.on { background: var(--purple); color: white; border-radius: 10px; font-weight: 700; }
+.ph-row { background: #110630; border-radius: 5px; padding: 5px 7px; display: flex; align-items: center; justify-content: space-between; }
+.ph-match { font-size: 6.5px; color: #CCC; font-family: Arial, sans-serif; font-weight: 600; }
+.ph-time { font-size: 5.5px; color: #666; font-family: Arial, sans-serif; }
+.ph-odds { font-size: 8px; font-weight: 900; color: white; font-family: Arial, sans-serif; }
+.ph-tag { font-size: 5px; background: #1C0A42; color: var(--purple-light); padding: 2px 4px; border-radius: 3px; font-family: Arial, sans-serif; }
+.ph-banner { margin: 5px 8px 3px; background: linear-gradient(135deg, #3A0C80, #7B2FBE); border-radius: 6px; padding: 7px 9px; }
+.ph-banner-t1 { font-size: 6.5px; font-weight: 900; color: white; font-family: Arial, sans-serif; }
+.ph-banner-t2 { font-size: 7.5px; font-weight: 900; color: #FFD700; font-family: Arial, sans-serif; }
+.ph-banner-t3 { font-size: 5.5px; color: #DDD; font-family: Arial, sans-serif; margin-top: 2px; }
+.ph-nav { position: absolute; bottom: 0; left: 0; right: 0; background: #080220; border-top: 1px solid #150730; display: flex; padding: 5px 8px; justify-content: space-around; }
+.ph-nav-i { font-size: 5px; color: #666; font-family: Arial, sans-serif; text-align: center; }
+.ph-nav-i.on { color: var(--purple-light); }
+
+/* ════════════════════════════════════════
+   SLIDE 4 — DRAFTEA × PITACO
+════════════════════════════════════════ */
+.s4 {
+  background:
+    radial-gradient(ellipse at 15% 30%, rgba(90,18,180,0.28) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 70%, rgba(16,185,129,0.1) 0%, transparent 50%),
+    var(--bg);
+  flex-direction: row; align-items: stretch;
+}
+.s4-left {
+  width: 46%; display: flex; flex-direction: column;
+  justify-content: center; padding: 55px 45px 55px 70px;
+}
+.s4-right {
+  width: 54%; padding: 55px 70px 55px 30px;
+  display: flex; flex-direction: column;
+  justify-content: center; gap: 12px;
+}
+.pitaco-title-row {
+  display: flex; align-items: center; gap: 16px; margin-bottom: 8px;
+}
+.x-badge {
+  font-size: 42px; font-weight: 900;
+  color: var(--gray); line-height: 1;
+}
+.pitaco-name {
+  font-size: 42px; font-weight: 900;
+  line-height: 1; text-transform: uppercase;
+  background: linear-gradient(90deg, #10B981, #06B6D4);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.pitaco-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px 20px;
+}
+.pitaco-card-label {
+  font-size: 9px; color: var(--gray);
+  letter-spacing: 3px; text-transform: uppercase;
+  font-family: Arial, sans-serif; margin-bottom: 10px;
+}
+.pitaco-leaders {
+  display: flex; gap: 10px;
+}
+.leader-box {
+  background: var(--card2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 14px; flex: 1; text-align: center;
+}
+.leader-role {
+  font-size: 9px; color: var(--purple-light);
+  text-transform: uppercase; letter-spacing: 2px;
+  font-family: Arial, sans-serif; margin-bottom: 3px;
+}
+.leader-name { font-size: 14px; font-weight: 900; color: white; }
+.pitaco-checklist {
+  display: flex; flex-direction: column; gap: 6px;
+}
+.check-item {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; color: var(--gray2);
+  font-family: Arial, sans-serif;
+}
+.check-icon { font-size: 14px; flex-shrink: 0; }
+.check-item strong { color: white; }
+.focus-row {
+  display: flex; gap: 10px;
+}
+.focus-box {
+  flex: 1; background: var(--card2);
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px 14px; text-align: center;
+}
+.focus-flag { font-size: 18px; display: block; margin-bottom: 4px; }
+.focus-country { font-size: 11px; font-weight: 900; color: white; margin-bottom: 2px; }
+.focus-app { font-size: 10px; color: var(--purple-light); font-family: Arial, sans-serif; }
+.focus-arrow {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: var(--gray); flex-shrink: 0; padding: 0 4px;
+}
+
+/* ════════════════════════════════════════
+   SLIDE 5 — PROPÓSITO
+════════════════════════════════════════ */
+.s5 {
+  background: radial-gradient(ellipse at 80% 20%, rgba(100,18,200,0.18) 0%, transparent 55%), var(--bg);
+  flex-direction: column; justify-content: center; align-items: center; padding: 55px 80px;
+}
+.big-quote { font-size: 34px; font-weight: 900; line-height: 1.2; color: white; text-align: center; margin-bottom: 44px; max-width: 800px; }
+.big-quote .acc { background: linear-gradient(90deg, #9333EA, #C084FC); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; max-width: 900px; }
+.pillar { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px 20px; }
+.pillar:hover { border-color: var(--border2); }
+.pillar-em { font-size: 28px; margin-bottom: 12px; display: block; }
+.pillar-title { font-size: 13px; font-weight: 900; color: var(--purple-light); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 7px; }
+.pillar-desc { font-size: 13px; color: var(--gray2); font-family: Arial, sans-serif; line-height: 1.55; }
+
+/* ════════════════════════════════════════
+   SLIDE 6 — PRINCIPIOS
+════════════════════════════════════════ */
+.s6 { background: var(--bg); flex-direction: column; justify-content: center; padding: 46px 80px; }
+.principles-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; width: 100%; margin-top: 24px; }
+.pc { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 15px; }
+.pc.bold { grid-column: span 2; background: linear-gradient(135deg, rgba(123,47,190,0.14), var(--card)); border-color: var(--purple); }
+.pc-num { font-size: 10px; color: var(--purple); font-family: Arial, sans-serif; letter-spacing: 2px; font-weight: 700; margin-bottom: 5px; }
+.pc-name { font-size: 13px; font-weight: 900; color: white; margin-bottom: 5px; }
+.pc-desc { font-size: 11px; color: var(--gray2); font-family: Arial, sans-serif; line-height: 1.4; }
+
+/* ════════════════════════════════════════
+   SLIDE 7 — ORGANIZACIÓN
+════════════════════════════════════════ */
+.s7 {
+  background: radial-gradient(ellipse at 20% 80%, rgba(80,8,160,0.18) 0%, transparent 60%), var(--bg);
+  flex-direction: column; justify-content: center; padding: 55px 80px;
+}
+.res-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 26px; }
+.rc { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 26px 22px; text-decoration: none; color: inherit; transition: all 0.25s; display: block; cursor: pointer; }
+.rc:hover { border-color: var(--purple-light); background: var(--card2); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(123,47,190,0.2); }
+.rc-em { font-size: 30px; margin-bottom: 14px; display: block; }
+.rc-title { font-size: 16px; font-weight: 900; color: white; margin-bottom: 7px; }
+.rc-desc { font-size: 12px; color: var(--gray2); font-family: Arial, sans-serif; line-height: 1.5; margin-bottom: 14px; }
+.rc-link { font-size: 11px; color: var(--purple-light); text-transform: uppercase; letter-spacing: 1px; font-family: Arial, sans-serif; }
+
+/* ════════════════════════════════════════
+   SLIDE 8 — FEEDBACK & 1:1
+════════════════════════════════════════ */
+.s8 { background: var(--bg); flex-direction: column; justify-content: center; padding: 55px 80px; }
+.fb-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 26px; }
+.fb { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 30px 26px; }
+.fb.highlight { border-color: var(--purple); }
+.fb-badge { display: inline-block; background: rgba(123,47,190,0.18); border: 1px solid var(--purple); border-radius: 20px; padding: 4px 13px; font-size: 10px; color: var(--purple-light); letter-spacing: 2px; text-transform: uppercase; font-family: Arial, sans-serif; margin-bottom: 14px; }
+.fb-badge.yellow-b { border-color: rgba(245,158,11,0.5); color: var(--yellow); background: rgba(245,158,11,0.08); }
+.fb-icon { font-size: 34px; margin-bottom: 14px; display: block; }
+.fb h3 { font-size: 20px; font-weight: 900; color: white; margin-bottom: 10px; }
+.fb p { font-size: 13px; color: var(--gray2); font-family: Arial, sans-serif; line-height: 1.6; }
+.fb-tip { margin-top: 18px; background: rgba(123,47,190,0.08); border: 1px solid var(--border); border-radius: 10px; padding: 14px 20px; font-family: Arial, sans-serif; font-size: 13px; color: var(--gray2); line-height: 1.55; }
+
+/* ════════════════════════════════════════
+   SLIDE 9 — SESAMEHR
+════════════════════════════════════════ */
+.s9 {
+  background: radial-gradient(ellipse at 75% 30%, rgba(16,185,129,0.07) 0%, transparent 55%), var(--bg);
+  flex-direction: row; align-items: center;
+}
+.s9-left { flex: 1; padding: 60px 50px 60px 80px; }
+.s9-right { width: 42%; padding: 60px 70px 60px 20px; display: flex; flex-direction: column; gap: 13px; }
+.sf { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 15px 18px; display: flex; align-items: center; gap: 13px; }
+.sf-icon { font-size: 20px; flex-shrink: 0; }
+.sf-text { font-size: 13px; color: var(--gray2); font-family: Arial, sans-serif; line-height: 1.4; }
+.sf-text strong { color: white; font-weight: 700; display: block; margin-bottom: 2px; font-size: 13px; }
+
+/* ════════════════════════════════════════
+   SLIDE 10 — BENEFICIOS
+════════════════════════════════════════ */
+.s10 { background: var(--bg); flex-direction: column; justify-content: center; padding: 46px 80px; }
+.ben-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 24px; }
+.ben { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 18px; transition: border-color 0.2s; }
+.ben:hover { border-color: var(--border2); }
+.ben.featured { border-color: var(--purple); background: linear-gradient(135deg, rgba(123,47,190,0.12), var(--card)); }
+.ben-em { font-size: 28px; margin-bottom: 11px; display: block; }
+.ben-title { font-size: 14px; font-weight: 900; color: white; margin-bottom: 5px; }
+.ben-desc { font-size: 11.5px; color: var(--gray2); font-family: Arial, sans-serif; line-height: 1.5; }
+
+/* ════════════════════════════════════════
+   SLIDE 11 — CONTACTO PEOPLE
+════════════════════════════════════════ */
+.s11 {
+  background: radial-gradient(ellipse at 50% 0%, rgba(100,8,200,0.14) 0%, transparent 55%), var(--bg);
+  flex-direction: column; justify-content: center; align-items: center; padding: 55px 80px;
+}
+.contact-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 26px; width: 100%; }
+.cc { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 26px 22px; text-align: center; transition: border-color 0.2s; }
+.cc:hover { border-color: var(--border2); }
+.cc.hi { border-color: var(--purple); }
+.cc-icon { font-size: 34px; margin-bottom: 12px; display: block; }
+.cc-title { font-size: 15px; font-weight: 900; color: white; margin-bottom: 7px; }
+.cc-desc { font-size: 12px; color: var(--gray2); font-family: Arial, sans-serif; line-height: 1.55; }
+
+/* ════════════════════════════════════════
+   SLIDE 12 — NUESTRA APP
+════════════════════════════════════════ */
+.s12 {
+  background: radial-gradient(ellipse at 90% 50%, rgba(80,8,160,0.24) 0%, transparent 60%), var(--bg);
+  flex-direction: row; align-items: center;
+}
+.s12-left { flex: 1; padding: 60px 45px 60px 80px; }
+.s12-right { width: 44%; padding: 40px 60px 40px 20px; display: flex; flex-direction: column; gap: 10px; }
+.wc-box { margin-top: 20px; background: rgba(123,47,190,0.1); border: 1px dashed var(--purple); border-radius: 10px; padding: 12px 18px; width: fit-content; }
+.wc-lbl { font-size: 9px; color: var(--gray2); text-transform: uppercase; letter-spacing: 2px; font-family: Arial, sans-serif; margin-bottom: 3px; }
+.wc-val { font-size: 24px; font-weight: 900; color: var(--purple-light); letter-spacing: 2px; }
+.app-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+.app-btn { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 11px 18px; text-decoration: none; color: white; transition: all 0.25s; width: fit-content; }
+.app-btn:hover { border-color: var(--purple-light); box-shadow: 0 5px 20px rgba(123,47,190,0.3); }
+.app-btn-icon { font-size: 20px; }
+.app-btn-lbl { font-size: 9px; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; font-family: Arial, sans-serif; }
+.app-btn-name { font-size: 14px; font-weight: 700; font-family: Arial, sans-serif; }
+.metrics-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+.metrics-lbl { font-size: 9px; color: var(--gray2); letter-spacing: 2px; text-transform: uppercase; font-family: Arial, sans-serif; margin-bottom: 12px; }
+.metric-row { display: flex; justify-content: space-between; align-items: center; text-decoration: none; color: var(--white); font-family: Arial, sans-serif; font-size: 12px; padding: 8px 10px; background: var(--card2); border-radius: 7px; margin-bottom: 6px; transition: background 0.2s; }
+.metric-row:last-child { margin-bottom: 0; }
+.metric-row:hover { background: rgba(123,47,190,0.15); }
+.metric-row span { font-size: 10px; color: var(--purple-light); }
+
+/* ════════════════════════════════════════
+   SLIDE 13 — HERRAMIENTAS
+════════════════════════════════════════ */
+.s13 { background: var(--bg); flex-direction: column; justify-content: center; padding: 55px 80px; }
+.tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 26px; }
+.tc { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 26px 22px; text-decoration: none; color: inherit; transition: all 0.25s; display: flex; flex-direction: column; }
+.tc:hover { border-color: var(--purple-light); transform: translateY(-4px); box-shadow: 0 14px 40px rgba(123,47,190,0.22); }
+.tc.hi { border-color: var(--purple); }
+.tc-icon { font-size: 34px; margin-bottom: 13px; }
+.tc-name { font-size: 18px; font-weight: 900; color: white; margin-bottom: 5px; }
+.tc-desc { font-size: 12px; color: var(--gray2); font-family: Arial, sans-serif; line-height: 1.55; flex: 1; }
+.tc-link { margin-top: 14px; font-size: 10px; color: var(--purple-light); text-transform: uppercase; letter-spacing: 1px; font-family: Arial, sans-serif; }
+
+/* ════════════════════════════════════════
+   SLIDE 14 — BRANDING & REDES
+════════════════════════════════════════ */
+.s14 {
+  background: radial-gradient(ellipse at 30% 70%, rgba(90,8,180,0.14) 0%, transparent 60%), var(--bg);
+  flex-direction: column; justify-content: center; padding: 55px 80px;
+}
+.brand-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 26px; }
+.brc { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px 22px; text-decoration: none; color: inherit; transition: all 0.25s; display: block; }
+.brc:hover { border-color: var(--purple-light); background: var(--card2); }
+.brc.hi { border-color: var(--purple); }
+.brc-icon { font-size: 30px; margin-bottom: 12px; display: block; }
+.brc-title { font-size: 17px; font-weight: 900; color: white; margin-bottom: 7px; }
+.brc-desc { font-size: 12px; color: var(--gray2); font-family: Arial, sans-serif; line-height: 1.5; }
+.brc-link { margin-top: 14px; font-size: 10px; color: var(--purple-light); text-transform: uppercase; letter-spacing: 1px; font-family: Arial, sans-serif; }
+.social-row { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.soc-btn { background: var(--card2); border: 1px solid var(--border); border-radius: 7px; padding: 7px 12px; text-decoration: none; color: white; font-size: 12px; font-family: Arial, sans-serif; transition: border-color 0.2s; }
+.soc-btn:hover { border-color: var(--purple-light); }
+
+/* ════════════════════════════════════════
+   SLIDE 15 — CIERRE
+════════════════════════════════════════ */
+.s15 {
+  background: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(90,14,180,0.24) 0%, transparent 70%), var(--bg);
+  flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 60px 80px;
+}
+.cl-logo { margin-bottom: 26px; filter: drop-shadow(0 0 28px rgba(168,85,247,0.8)); }
+.cl-title { font-size: 60px; font-weight: 900; line-height: 1.05; color: white; text-transform: uppercase; margin-bottom: 6px; }
+.cl-sub { font-size: 60px; font-weight: 900; line-height: 1.05; text-transform: uppercase; background: linear-gradient(90deg, #7B2FBE, #C084FC, #7B2FBE); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 26px; }
+.cl-desc { font-size: 16px; color: var(--gray2); font-family: Arial, sans-serif; line-height: 1.65; max-width: 580px; margin: 0 auto 34px; }
+.hub-cta { display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #7B2FBE, #9333EA); color: white; text-decoration: none; padding: 15px 30px; border-radius: 50px; font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; transition: all 0.3s; font-family: Arial, sans-serif; }
+.hub-cta:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(123,47,190,0.5); }
+.cl-links { display: flex; gap: 22px; align-items: center; margin-top: 28px; }
+.cl-link { color: var(--gray2); text-decoration: none; font-size: 12px; font-family: Arial, sans-serif; transition: color 0.2s; }
+.cl-link:hover { color: var(--purple-light); }
+.cl-dot { color: var(--border2); }
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- ══════════ SLIDE 1 — TITLE ══════════ -->
+<div class="slide s1 active">
+  <div class="s1-left">
+    <!-- Draftea D Logo — embedded PNG -->
+    <img src="data:image/png;base64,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" width="80" height="92" alt="Draftea Logo"
+         style="filter:drop-shadow(0 0 22px rgba(200,0,255,0.75));display:block;" />
+    <span class="s1-logo-name">DRAFTEA</span>
+    <div class="s1-side-dots">
+      <div class="s1-sdot" style="background:#7B2FBE;"></div>
+      <div class="s1-sdot" style="background:#221660;"></div>
+      <div class="s1-sdot" style="background:#221660;"></div>
+      <div class="s1-sdot" style="background:#221660;"></div>
+      <div class="s1-sdot" style="background:#221660;"></div>
+      <div class="s1-sdot" style="background:#221660;"></div>
+      <div class="s1-sdot" style="background:#221660;"></div>
+    </div>
+  </div>
+  <div class="s1-right">
+    <div class="s1-title">¡BIENVENIDO<br>AL EQUIPO!</div>
+    <div class="s1-subtitle">PEOPLE<br>ONBOARDING</div>
+    <div class="s1-divider"></div>
+    <div class="s1-stats">
+      <div class="stat-box"><span class="sv">+80</span><span class="sl">Draftees</span></div>
+      <div class="stat-box"><span class="sv">+8</span><span class="sl">Países</span></div>
+      <div class="stat-box yellow"><span class="sv">x2</span><span class="sl">Summits</span></div>
+      <div class="stat-box green"><span class="sv">1</span><span class="sl">Propósito</span></div>
+    </div>
+  </div>
+  <div class="footer-label">People &amp; Culture · 2026</div>
+</div>
+
+<!-- ══════════ SLIDE 2 — AGENDA ══════════ -->
+<div class="slide s2">
+  <div class="section-tag">DRAFTEA</div>
+  <div class="slide-title" style="font-size:38px;">¿QUÉ VAS A <span class="accent">ENCONTRAR?</span></div>
+  <div class="agenda-grid">
+    <div class="agenda-section">
+      <div class="agenda-section-label">🏢 EMPRESA</div>
+      <a class="agenda-item featured" onclick="goTo(2); return false;" href="#">
+        <span class="agenda-emoji">🏠</span><span class="agenda-text">Intro &amp; Producto</span>
+      </a>
+      <a class="agenda-item featured" onclick="goTo(3); return false;" href="#"
+         style="border-color:rgba(16,185,129,0.4);background:rgba(16,185,129,0.08);">
+        <span class="agenda-emoji">🤝</span><span class="agenda-text">Draftea × Pitaco</span>
+      </a>
+      <a class="agenda-item" onclick="goTo(4); return false;" href="#">
+        <span class="agenda-emoji">🚀</span><span class="agenda-text">Propósito</span>
+      </a>
+      <a class="agenda-item" onclick="goTo(5); return false;" href="#">
+        <span class="agenda-emoji">⚡</span><span class="agenda-text">Principios</span>
+      </a>
+      <a class="agenda-item" onclick="goTo(6); return false;" href="#">
+        <span class="agenda-emoji">📦</span><span class="agenda-text">Organización</span>
+      </a>
+    </div>
+    <div class="agenda-section">
+      <div class="agenda-section-label">👥 PEOPLE</div>
+      <a class="agenda-item" onclick="goTo(7); return false;" href="#">
+        <span class="agenda-emoji">💬</span><span class="agenda-text">Feedback &amp; 1:1</span>
+      </a>
+      <a class="agenda-item" onclick="goTo(8); return false;" href="#">
+        <span class="agenda-emoji">🌱</span><span class="agenda-text">SesameHR</span>
+      </a>
+      <a class="agenda-item" onclick="goTo(9); return false;" href="#">
+        <span class="agenda-emoji">🎁</span><span class="agenda-text">Beneficios</span>
+      </a>
+      <a class="agenda-item" onclick="goTo(10); return false;" href="#">
+        <span class="agenda-emoji">📩</span><span class="agenda-text">Contacto People</span>
+      </a>
+    </div>
+    <div class="agenda-section">
+      <div class="agenda-section-label">📱 PRODUCTO &amp; RECURSOS</div>
+      <a class="agenda-item" onclick="goTo(11); return false;" href="#">
+        <span class="agenda-emoji">📱</span><span class="agenda-text">Nuestra App</span>
+      </a>
+      <a class="agenda-item" onclick="goTo(12); return false;" href="#">
+        <span class="agenda-emoji">🔧</span><span class="agenda-text">Herramientas</span>
+      </a>
+      <a class="agenda-item" onclick="goTo(13); return false;" href="#">
+        <span class="agenda-emoji">🎨</span><span class="agenda-text">Branding &amp; Redes</span>
+      </a>
+      <a class="agenda-item" onclick="goTo(14); return false;" href="#"
+         style="background:linear-gradient(135deg,rgba(123,47,190,0.15),var(--card));border-color:var(--purple);">
+        <span class="agenda-emoji">🏁</span><span class="agenda-text">¡Listo para Draftear!</span>
+      </a>
+    </div>
+  </div>
+  <div class="footer-label">People &amp; Culture · 2026</div>
+</div>
+
+<!-- ══════════ SLIDE 3 — QUÉ ES DRAFTEA ══════════ -->
+<div class="slide s3">
+  <div class="s3-left">
+    <div class="bets-tags">
+      <span class="bets-tag orange">BETS</span>
+      <span class="bets-tag purple-t">SPORTS</span>
+    </div>
+    <div class="slide-title" style="font-size:50px;">¿QUÉ ES<br><span class="accent">DRAFTEA?</span></div>
+    <p class="slide-body">La plataforma de apuestas deportivas líder en Latinoamérica. Pronósticos en tiempo real, los mejores mercados y las mejores cuotas.</p>
+    <div class="investors">
+      INVERSORES
+      <strong>Sequoia · Kaszek · Bullpen Capital</strong>
+    </div>
+    <a href="https://draftacohub.vercel.app/" target="_blank" class="cta-btn">🏠 Ver Hub Draftea</a>
+  </div>
+  <div class="s3-right">
+    <div class="phones">
+      <div class="phone side left">
+        <div class="ph-head"><span class="ph-logo">🏈 DRAFTEA</span><div class="ph-bal">AYUDA&nbsp;&nbsp;$ 0.00<br><span style="font-size:5.5px;">BALANCE</span></div></div>
+        <div class="ph-tabs"><span class="ph-t on">TODOS</span><span class="ph-t">MLB</span><span class="ph-t">NHL</span><span class="ph-t">CONF.</span></div>
+        <div class="ph-body">
+          <div class="ph-filter"><span class="ph-f on">POPULARES 🔥</span><span class="ph-f">PARTIDOS</span><span class="ph-f">1ERA MITAD</span></div>
+          <div class="ph-row"><div><div class="ph-match">DHA vs QAD</div><div class="ph-time">HOY 2h 6m</div></div><div style="text-align:right;"><div class="ph-odds">1.90x</div><div class="ph-tag">1.0+</div></div></div>
+          <div class="ph-row"><div><div class="ph-match">ITF vs RIY</div><div class="ph-time">HOY 2h 52m</div></div><div style="text-align:right;"><div class="ph-odds">2.25x</div><div class="ph-tag">1.0+</div></div></div>
+          <div class="ph-row"><div><div class="ph-match">S. Fofana MED</div><div class="ph-time">HOY</div></div><div style="text-align:right;"><div class="ph-odds">1.90x</div><div class="ph-tag">1.0+</div></div></div>
+          <div class="ph-row"><div><div class="ph-match">D. Ndoye DEL</div><div class="ph-time">HOY</div></div><div style="text-align:right;"><div class="ph-odds">2.50x</div><div class="ph-tag">1.0+</div></div></div>
+        </div>
+        <div class="ph-nav"><div class="ph-nav-i on">🎯<br>Bets</div><div class="ph-nav-i">🎁<br>Promos</div><div class="ph-nav-i">📋<br>Entradas</div><div class="ph-nav-i">👤<br>Cuenta</div></div>
+      </div>
+      <div class="phone center">
+        <div class="ph-head"><span class="ph-logo">🏈 DRAFTEA</span><div class="ph-bal">AYUDA&nbsp;&nbsp;$ 0.00<br><span style="font-size:5.5px;">BALANCE</span></div></div>
+        <div class="ph-tabs"><span class="ph-t">TODOS</span><span class="ph-t">MLB</span><span class="ph-t on">TENIS</span><span class="ph-t">NHL</span></div>
+        <div class="ph-banner"><div class="ph-banner-t1">TUTORIAL: CÓMO OBTENER TUS</div><div class="ph-banner-t2">4 APUESTAS GRATIS</div><div class="ph-banner-t3">▶ CHECA ESTE VIDEO</div></div>
+        <div class="ph-body">
+          <div class="ph-filter"><span class="ph-f on">POPULARES 🔥</span><span class="ph-f">PARTIDOS</span></div>
+          <div class="ph-row" style="flex-direction:column;align-items:flex-start;gap:4px;">
+            <div style="font-size:5.5px;color:#666;font-family:Arial;">EUROPA L. · MONEY LINE · PA 90'</div>
+            <div style="width:100%;display:flex;justify-content:space-between;"><div><div class="ph-match">Porto</div><div class="ph-time">vs Nottm Fo.</div></div><div style="display:flex;gap:4px;"><div style="text-align:center;"><div class="ph-odds" style="font-size:7px;">2.21x</div><div class="ph-tag">POR</div></div><div style="text-align:center;"><div class="ph-odds" style="font-size:7px;">3.09x</div><div class="ph-tag">EMP</div></div><div style="text-align:center;"><div class="ph-odds" style="font-size:7px;">3.53x</div><div class="ph-tag">FOR</div></div></div></div>
+          </div>
+          <div class="ph-row"><div><div class="ph-match">JUA vs TIJ</div><div class="ph-time">MAÑANA 23:06</div></div><div style="text-align:right;"><div class="ph-odds">1.75x</div><div class="ph-tag">1.0+</div></div></div>
+        </div>
+        <div class="ph-nav"><div class="ph-nav-i on">🎯<br>Bets</div><div class="ph-nav-i">🎁<br>Promos</div><div class="ph-nav-i">📋<br>Entradas</div><div class="ph-nav-i">👤<br>Cuenta</div></div>
+      </div>
+      <div class="phone side right">
+        <div class="ph-head"><span class="ph-logo">🏈 DRAFTEA</span><div class="ph-bal">AYUDA&nbsp;&nbsp;$ 0.00<br><span style="font-size:5.5px;">BALANCE</span></div></div>
+        <div class="ph-tabs"><span class="ph-t">TODOS</span><span class="ph-t">MLB</span><span class="ph-t on">EUROPA L.</span></div>
+        <div class="ph-body">
+          <div style="font-size:6px;color:#555;font-family:Arial;margin-bottom:3px;">LA LIGA</div>
+          <div class="ph-row" style="flex-direction:column;align-items:flex-start;gap:5px;">
+            <div style="font-size:5.5px;color:#666;font-family:Arial;">RMA vs GIR · MAÑANA (15:00)</div>
+            <div style="font-size:8px;font-weight:900;font-family:Arial;color:white;">Real Madrid <span style="color:#555;">vs</span> Girona</div>
+            <div style="display:flex;gap:4px;"><div style="text-align:center;"><div class="ph-odds" style="font-size:7px;">1.29x</div><div class="ph-tag">RMA</div></div><div style="text-align:center;"><div class="ph-odds" style="font-size:7px;">5.98x</div><div class="ph-tag">EMP</div></div><div style="text-align:center;"><div class="ph-odds" style="font-size:7px;">8.30x</div><div class="ph-tag">GIR</div></div></div>
+          </div>
+          <div class="ph-row"><div><div class="ph-match">M. Gibbs-White</div><div class="ph-time">Ambos anotan</div></div><div style="text-align:right;"><div class="ph-odds">1.69x</div><div class="ph-tag">SÍ</div></div></div>
+          <div class="ph-row"><div><div class="ph-match">C. Hudson-Odoi</div><div class="ph-time">Ambos anotan</div></div><div style="text-align:right;"><div class="ph-odds">2.05x</div><div class="ph-tag">NO</div></div></div>
+        </div>
+        <div class="ph-nav"><div class="ph-nav-i on">🎯<br>Bets</div><div class="ph-nav-i">🎁<br>Promos</div><div class="ph-nav-i">📋<br>Entradas</div><div class="ph-nav-i">👤<br>Cuenta</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-label">People &amp; Culture · 2026</div>
+</div>
+
+<!-- ══════════ SLIDE 4 — DRAFTEA × PITACO ══════════ -->
+<div class="slide s4">
+  <div class="s4-left">
+    <div class="section-tag">DRAFTEA</div>
+    <!-- Title row -->
+    <div style="margin-bottom:16px;">
+      <div style="font-size:42px;font-weight:900;line-height:1;color:white;text-transform:uppercase;">DRAFTEA</div>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:4px;">
+        <span style="font-size:36px;font-weight:900;color:var(--gray);">×</span>
+        <span style="font-size:42px;font-weight:900;line-height:1;text-transform:uppercase;background:linear-gradient(90deg,#10B981,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">PITACO</span>
+      </div>
+    </div>
+    <p class="slide-body">Draftea está uniendo fuerzas con <strong style="color:white;">Rei do Pitaco</strong>, la empresa <em>challenger</em> en el mercado de apuestas de Brasil. Juntos, nos convertimos en el <strong style="color:white;">challenger más grande de la región.</strong></p>
+    <div style="margin-top:18px;background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.2);border-radius:10px;padding:14px 18px;">
+      <p style="font-size:13px;color:var(--gray2);font-family:Arial,sans-serif;line-height:1.6;">
+        💡 Pitaco lleva años operando en Brasil y ya genera <strong style="color:white;">millones de dólares en revenue</strong>. Esto acelera nuestra entrada al mercado brasileño y reduce el riesgo.
+      </p>
+    </div>
+    <div style="margin-top:14px;font-size:11px;color:var(--gray);font-family:Arial,sans-serif;letter-spacing:1px;">
+      📧 Dudas sobre la integración: <a href="mailto:draftaco@draftea.com" style="color:var(--purple-light);">draftaco@draftea.com</a>
+    </div>
+  </div>
+  <div class="s4-right">
+
+    <!-- Leadership -->
+    <div class="pitaco-card">
+      <div class="pitaco-card-label">👑 LIDERAZGO DE LA EMPRESA COMBINADA</div>
+      <div class="pitaco-leaders">
+        <div class="leader-box">
+          <div class="leader-role">CEO</div>
+          <div class="leader-name">Alán</div>
+          <div style="font-size:10px;color:var(--gray);font-family:Arial,sans-serif;margin-top:2px;">Founder Draftea</div>
+        </div>
+        <div class="leader-box">
+          <div class="leader-role">CTO</div>
+          <div class="leader-name">Joe</div>
+          <div style="font-size:10px;color:var(--gray);font-family:Arial,sans-serif;margin-top:2px;"> </div>
+        </div>
+        <div class="leader-box" style="border-color:rgba(16,185,129,0.3);">
+          <div class="leader-role" style="color:#10B981;">CPO</div>
+          <div class="leader-name">Kiko</div>
+          <div style="font-size:10px;color:var(--gray);font-family:Arial,sans-serif;margin-top:2px;">Founder Pitaco</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Focus: market -->
+    <div class="pitaco-card">
+      <div class="pitaco-card-label">🎯 FOCO DE MERCADO</div>
+      <div class="focus-row">
+        <div class="focus-box">
+          <span class="focus-flag">🇲🇽</span>
+          <div class="focus-country">México</div>
+          <div class="focus-app">Draftea</div>
+        </div>
+        <div class="focus-arrow">+</div>
+        <div class="focus-box" style="border-color:rgba(16,185,129,0.3);">
+          <span class="focus-flag">🇧🇷</span>
+          <div class="focus-country">Brasil</div>
+          <div class="focus-app" style="color:#10B981;">Pitaco</div>
+        </div>
+        <div class="focus-arrow">→</div>
+        <div class="focus-box" style="border-color:rgba(168,85,247,0.3);">
+          <span class="focus-flag">🌎</span>
+          <div class="focus-country">Global</div>
+          <div class="focus-app" style="color:var(--purple-light);">1 producto</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- What doesn't change -->
+    <div class="pitaco-card">
+      <div class="pitaco-card-label">✅ LO QUE NO CAMBIA</div>
+      <div class="pitaco-checklist">
+        <div class="check-item"><span class="check-icon">✅</span><span><strong>Contrato</strong> — No es necesario firmar uno nuevo</span></div>
+        <div class="check-item"><span class="check-icon">✅</span><span><strong>Salario</strong> — No se esperan cambios</span></div>
+        <div class="check-item"><span class="check-icon">✅</span><span><strong>Beneficios</strong> — Se mantienen sin modificaciones</span></div>
+        <div class="check-item"><span class="check-icon">📈</span><span><strong>Stock Options</strong> — ¡El valor de mercado <em>sube</em> con la transacción!</span></div>
+      </div>
+    </div>
+
+    <!-- Integration timeline -->
+    <div class="pitaco-card" style="border-color:rgba(123,47,190,0.3);">
+      <div class="pitaco-card-label">⏱️ INTEGRACIÓN GRADUAL · 6 A 12 MESES</div>
+      <div class="pitaco-checklist">
+        <div class="check-item"><span class="check-icon">🌍</span><span>Inglés como idioma puente de la empresa</span></div>
+        <div class="check-item"><span class="check-icon">🔄</span><span>Primero: áreas de negocio (R&amp;T, Finance, People, Producto)</span></div>
+        <div class="check-item"><span class="check-icon">📅</span><span>Tu rutina diaria no cambia por ahora</span></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="footer-label">People &amp; Culture · 2026</div>
+</div>
+
+<!-- ══════════ SLIDE 5 — PROPÓSITO ══════════ -->
+<div class="slide s5">
+  <div class="section-tag">DRAFTEA</div>
+  <div class="big-quote">Redefiniendo lo que significa <span class="acc">real money gaming</span><br>en deportes en México.</div>
+  <div class="pillars">
+    <div class="pillar"><span class="pillar-em">🧠</span><div class="pillar-title">Más fácil de entender</div><p class="pillar-desc">La aplicación de apuestas deportivas más simple e intuitiva del mercado.</p></div>
+    <div class="pillar" style="border-color:var(--purple);"><span class="pillar-em">🎯</span><div class="pillar-title">Más atractiva</div><p class="pillar-desc">El mejor contenido y las mejores promociones del mercado.</p></div>
+    <div class="pillar"><span class="pillar-em">⭐</span><div class="pillar-title">Mejor servicio</div><p class="pillar-desc">La mejor experiencia de usuario en el entretenimiento deportivo.</p></div>
+  </div>
+  <div class="footer-label">People &amp; Culture · 2026</div>
+</div>
+
+<!-- ══════════ SLIDE 6 — PRINCIPIOS ══════════ -->
+<div class="slide s6">
+  <div class="section-tag">DRAFTEA</div>
+  <div class="slide-title" style="font-size:38px;">NUESTROS <span class="accent">PRINCIPIOS</span></div>
+  <div class="principles-grid">
+    <div class="pc"><div class="pc-num">01</div><div class="pc-name">🏆 User First</div><p class="pc-desc">Somos implacables en entender al usuario. El usuario siempre es nuestra prioridad.</p></div>
+    <div class="pc"><div class="pc-num">02</div><div class="pc-name">👤 Ownership</div><p class="pc-desc">Definimos un dueño para cada actividad. Accountability total.</p></div>
+    <div class="pc"><div class="pc-num">03</div><div class="pc-name">🤝 Teamwork</div><p class="pc-desc">Somos UN equipo y ganamos cuando trabajamos como UNO.</p></div>
+    <div class="pc"><div class="pc-num">04</div><div class="pc-name">✨ Simplicity</div><p class="pc-desc">Hacemos las cosas fáciles de entender y de usar.</p></div>
+    <div class="pc"><div class="pc-num">05</div><div class="pc-name">📈 Continuous Growth</div><p class="pc-desc">Aprendemos continuamente de nuestras acciones.</p></div>
+    <div class="pc"><div class="pc-num">06</div><div class="pc-name">🌟 High Standards</div><p class="pc-desc">Damos lo mejor de nosotros en cada cosa que hacemos.</p></div>
+    <div class="pc bold"><div class="pc-num">07</div><div class="pc-name">⚡ Be Bold</div><p class="pc-desc">Desafiamos el status quo. Nos animamos a hacer lo que otros no hacen.</p></div>
+  </div>
+  <div class="footer-label">People &amp; Culture · 2026</div>
+</div>
+
+<!-- ══════════ SLIDE 7 — ORGANIZACIÓN ══════════ -->
+<div class="slide s7">
+  <div class="section-tag">DRAFTEA</div>
+  <div class="slide-title" style="font-size:40px;">NUESTRA <span class="accent">ORGANIZACIÓN</span></div>
+  <div class="res-cards">
+    <a href="https://miro.com" target="_blank" class="rc"><span class="rc-em">🗂️</span><div class="rc-title">Org Chart en Miro</div><p class="rc-desc">Estructura organizacional completa de Draftea. Conocé los equipos, roles y cómo se relacionan las áreas entre sí.</p><div class="rc-link">Ver en Miro →</div></a>
+    <a href="https://draftacohub.vercel.app/" target="_blank" class="rc"><span class="rc-em">📖</span><div class="rc-title">Diccionario Draftea</div><p class="rc-desc">Acrónimos, términos y definiciones internas. Tu guía de referencia para entender el lenguaje interno de Draftea.</p><div class="rc-link">Ver Diccionario →</div></a>
+    <a href="https://draftacohub.vercel.app/" target="_blank" class="rc"><span class="rc-em">📋</span><div class="rc-title">Políticas Internas</div><p class="rc-desc">Carpeta con todos los documentos y políticas de la empresa. Todo lo que necesitás saber sobre cómo trabajamos.</p><div class="rc-link">Ver Políticas →</div></a>
+  </div>
+  <div class="footer-label">People &amp; Culture · 2026</div>
+</div>
+
+<!-- ══════════ SLIDE 8 — FEEDBACK & 1:1 ══════════ -->
+<div class="slide s8">
+  <div class="section-tag">DRAFTEA</div>
+  <div class="slide-title" style="font-size:40px;">FEEDBACK <span class="accent">&amp; 1:1</span></div>
+  <div class="fb-cards">
+    <div class="fb"><span class="fb-icon">💬</span><div class="fb-badge">Continuo</div><h3>Sesiones 1:1</h3><p>Seguimiento continuo del progreso y feedback sobre tareas diarias, objetivos y proyectos. Un espacio regular para alinearte con tu manager y crecer juntos.</p></div>
+    <div class="fb highlight"><span class="fb-icon">📊</span><div class="fb-badge yellow-b">Trimestral</div><h3>Performance Feedback</h3><p>Una sesión por trimestre que resume los últimos 3 meses con una evaluación del <strong style="color:white;">1 al 10</strong>. Respetuoso, honesto y claro para ser efectivo.</p></div>
+  </div>
+  <div class="fb-tip">💡 <strong style="color:white;">Clave:</strong> El feedback efectivo es un intercambio respetuoso, honesto y claro entre vos y tu manager. Es la base de tu crecimiento en Draftea.</div>
+  <div class="footer-label">People &amp; Culture · 2026</div>
+</div>
+
+<!-- ══════════ SLIDE 9 — SESAMEHR ══════════ -->
+<div class="slide s9">
+  <div class="s9-left">
+    <div class="section-tag">DRAFTEA</div>
+    <div class="slide-title" style="font-size:48px;">SESAME<span class="accent">HR</span></div>
+    <p class="slide-body">Nuestra plataforma de gestión de personas. Todo lo que necesitás para administrar tu día a día como Draftee — desde vacaciones hasta tu performance feedback.</p>
+    <a href="https://app.sesamehr.com" target="_blank" class="cta-btn">🌱 Acceder a SesameHR</a>
+  </div>
+  <div class="s9-right">
+    <div class="sf"><span class="sf-icon">🏖️</span><div class="sf-text"><strong>Vacaciones &amp; Días Off</strong>Solicitá tus días off ilimitados directamente desde la plataforma.</div></div>
+    <div class="sf"><span class="sf-icon">📅</span><div class="sf-text"><strong>Días Festivos</strong>Consultá el calendario de días festivos según tu país.</div></div>
+    <div class="sf"><span class="sf-icon">🎂</span><div class="sf-text"><strong>Cumpleaños del Equipo</strong>Nunca más te pierdas el cumple de tus compañeros.</div></div>
+    <div class="sf"><span class="sf-icon">📊</span><div class="sf-text"><strong>Performance Feedback</strong>Accedé a tus evaluaciones y feedback trimestral.</div></div>
+    <div class="sf"><span class="sf-icon">🔒</span><div class="sf-text"><strong>Reportes Confidenciales</strong>Presentá reportes de forma anónima y confidencial.</div></div>
+  </div>
+  <div class="footer-label">People &amp; Culture · 2026</div>
+</div>
+
+<!-- ══════════ SLIDE 10 — BENEFICIOS ══════════ -->
+<div class="slide s10">
+  <div class="section-tag">DRAFTEA</div>
+  <div class="slide-title" style="font-size:38px;">NUESTROS <span class="accent">BENEFICIOS</span></div>
+  <div class="ben-grid">
+    <div class="ben"><span class="ben-em">⏰</span><div class="ben-title">Horario Flexible &amp; Remoto</div><p class="ben-desc">Cumplí tus objetivos cuando y desde donde quieras. Tu autonomía, tus reglas.</p></div>
+    <div class="ben featured"><span class="ben-em">✈️</span><div class="ben-title">Annual Summits</div><p class="ben-desc">Nos reunimos 1 semana al año en algún destino. Todo cubierto por Draftea.</p></div>
+    <div class="ben"><span class="ben-em">🏖️</span><div class="ben-title">Días Off Ilimitados</div><p class="ben-desc">Descansá, viajá, disfrutá y desconectate. Sin límite de días de vacaciones.</p></div>
+    <div class="ben"><span class="ben-em">📈</span><div class="ben-title">Stock Options</div><p class="ben-desc">Todos somos parte del proyecto. Participás en el éxito de Draftea.</p></div>
+    <div class="ben"><span class="ben-em">🎓</span><div class="ben-title">Training &amp; Cursos</div><p class="ben-desc">USD 500/año para cursos y workshops. Invertimos en tu crecimiento.</p></div>
+    <div class="ben"><span class="ben-em">💻</span><div class="ben-title">Computadora</div><p class="ben-desc">Recibís una computadora desde el día uno para arrancar con todo.</p></div>
+  </div>
+  <div class="footer-label">People &amp; Culture · 2026</div>
+</div>
+
+<!-- ══════════ SLIDE 11 — CONTACTO PEOPLE ══════════ -->
+<div class="slide s11">
+  <div class="section-tag">DRAFTEA</div>
+  <div class="slide-title" style="font-size:40px;text-align:center;">CONTACTO <span class="accent">PEOPLE</span></div>
+  <p style="font-size:15px;color:var(--gray2);font-family:Arial,sans-serif;text-align:center;margin-bottom:6px;">¿Tenés una pregunta, solicitud o necesitás hacer un reporte? Estamos acá para ayudarte.</p>
+  <div class="contact-cards">
+    <div class="cc"><span class="cc-icon">🏢</span><div class="cc-title">Equipo People</div><p class="cc-desc">Beneficios, vacaciones, cursos y consultas de RRHH. Tu primer punto de contacto para todo lo relacionado con tu experiencia en Draftea.</p></div>
+    <div class="cc hi"><span class="cc-icon">💳</span><div class="cc-title">Facturación &amp; Dispositivos</div><p class="cc-desc">Aprobación de compras, cursos y equipos. Coordinamos todo lo que necesitás para trabajar con las mejores herramientas.</p></div>
+    <div class="cc"><span class="cc-icon">🔒</span><div class="cc-title">Hacer un Reporte</div><p class="cc-desc">De forma confidencial a través de SesameHR. Tu privacidad está garantizada en todo momento.</p></div>
+  </div>
+  <div class="footer-label">People &amp; Culture · 2026</div>
+</div>
+
+<!-- ══════════ SLIDE 12 — NUESTRA APP ══════════ -->
+<div class="slide s12">
+  <div class="s12-left">
+    <div class="section-tag">DRAFTEA</div>
+    <div class="slide-title" style="font-size:46px;">NUESTRA <span class="accent">APP</span></div>
+    <p class="slide-body">Descargá la app y empezá a vivir la experiencia Draftea. Usá tu código de bienvenida al registrarte para acceder a beneficios exclusivos.</p>
+    <div class="wc-box">
+      <div class="wc-lbl">Tu código de bienvenida</div>
+      <div class="wc-val">Draftea10K</div>
+    </div>
+    <div class="app-btns">
+      <a href="https://draftacohub.vercel.app/" target="_blank" class="app-btn"><span class="app-btn-icon">🤖</span><div><div class="app-btn-lbl">Descargar para</div><div class="app-btn-name">Android — Producción</div></div></a>
+      <a href="https://draftacohub.vercel.app/" target="_blank" class="app-btn"><span class="app-btn-icon">🍎</span><div><div class="app-btn-lbl">Descargar para</div><div class="app-btn-name">iOS — Beta Externa</div></div></a>
+    </div>
+  </div>
+  <div class="s12-right">
+    <div class="metrics-card">
+      <div class="metrics-lbl">📊 Métricas Company Wide · Hex</div>
+      <a href="https://draftacohub.vercel.app/" target="_blank" class="metric-row">📅 Últimas 5 semanas <span>Dashboard semanal →</span></a>
+      <a href="https://draftacohub.vercel.app/" target="_blank" class="metric-row">📆 Últimas 13 semanas <span>Dashboard trimestral →</span></a>
+      <a href="https://draftacohub.vercel.app/" target="_blank" class="metric-row">📈 Últimos 14 meses <span>Dashboard anual →</span></a>
+      <a href="https://draftacohub.vercel.app/" target="_blank" class="metric-row">💰 Unit Economics mensual <span>Ver en Hex →</span></a>
+      <a href="https://draftacohub.vercel.app/" target="_blank" class="metric-row">🎯 Actual vs Target 2025 <span>Real vs objetivo →</span></a>
+    </div>
+    <div style="margin-top:10px;background:rgba(123,47,190,0.08);border:1px solid var(--border);border-radius:10px;padding:13px 16px;">
+      <p style="font-size:12px;color:var(--gray2);font-family:Arial,sans-serif;line-height:1.55;">💡 Los links de descarga y dashboards de métricas están disponibles en el <a href="https://draftacohub.vercel.app/" target="_blank" style="color:var(--purple-light);">Hub de Draftea</a></p>
+    </div>
+  </div>
+  <div class="footer-label">People &amp; Culture · 2026</div>
+</div>
+
+<!-- ══════════ SLIDE 13 — HERRAMIENTAS ══════════ -->
+<div class="slide s13">
+  <div class="section-tag">DRAFTEA</div>
+  <div class="slide-title" style="font-size:40px;">NUESTRAS <span class="accent">HERRAMIENTAS</span></div>
+  <div class="tools-grid">
+    <a href="https://app.sesamehr.com" target="_blank" class="tc"><div class="tc-icon">🌱</div><div class="tc-name">SesameHR</div><p class="tc-desc">Vacaciones, días festivos, cumpleaños, feedback de desempeño y reportes confidenciales.</p><div class="tc-link">app.sesamehr.com →</div></a>
+    <a href="https://slack.com" target="_blank" class="tc hi"><div class="tc-icon">💬</div><div class="tc-name">Slack</div><p class="tc-desc">Nuestra plataforma de comunicación interna. Donde vivimos el día a día como equipo remoto distribuido.</p><div class="tc-link">slack.com →</div></a>
+    <a href="https://miro.com" target="_blank" class="tc"><div class="tc-icon">🗺️</div><div class="tc-name">Miro</div><p class="tc-desc">Pizarra colaborativa donde vive el Org Chart y muchos de nuestros procesos de trabajo en equipo.</p><div class="tc-link">miro.com →</div></a>
+  </div>
+  <div style="margin-top:18px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 20px;">
+    <p style="font-size:12px;color:var(--gray2);font-family:Arial,sans-serif;">🔗 Accedé a todas las herramientas desde el Hub: <a href="https://draftacohub.vercel.app/" target="_blank" style="color:var(--purple-light);margin-left:6px;">draftacohub.vercel.app →</a></p>
+  </div>
+  <div class="footer-label">People &amp; Culture · 2026</div>
+</div>
+
+<!-- ══════════ SLIDE 14 — BRANDING & REDES ══════════ -->
+<div class="slide s14">
+  <div class="section-tag">DRAFTEA</div>
+  <div class="slide-title" style="font-size:40px;">BRANDING <span class="accent">&amp; REDES</span></div>
+  <div class="brand-grid">
+    <a href="https://draftacohub.vercel.app/" target="_blank" class="brc"><span class="brc-icon">🎨</span><div class="brc-title">Logos Draftea</div><p class="brc-desc">Logo oficial en diferentes formatos. Siempre usá los assets oficiales para mantener la coherencia de marca.</p><div class="brc-link">📥 Descargar logos →</div></a>
+    <a href="https://draftacohub.vercel.app/" target="_blank" class="brc hi"><span class="brc-icon">📑</span><div class="brc-title">Template de Presentación</div><p class="brc-desc">Template oficial de Draftea para slides. Usalo para todas tus presentaciones y mantené la identidad visual.</p><div class="brc-link">📂 Abrir template →</div></a>
+    <div class="brc" style="cursor:default;"><span class="brc-icon">📱</span><div class="brc-title">Redes Sociales</div><p class="brc-desc">Seguí y compartí el contenido oficial de Draftea. ¡Sé parte de la comunidad!</p><div class="social-row"><a href="https://www.instagram.com/draftea/" target="_blank" class="soc-btn">📸 Instagram</a><a href="https://x.com/draftea" target="_blank" class="soc-btn">🐦 Twitter/X</a><a href="https://www.linkedin.com/company/draftea" target="_blank" class="soc-btn">💼 LinkedIn</a></div></div>
+    <a href="https://draftacohub.vercel.app/" target="_blank" class="brc"><span class="brc-icon">🏠</span><div class="brc-title">Hub Draftea</div><p class="brc-desc">Tu punto central de acceso a todo el conocimiento de Draftea. Políticas, herramientas, organización y más.</p><div class="brc-link">🌐 draftacohub.vercel.app →</div></a>
+  </div>
+  <div class="footer-label">People &amp; Culture · 2026</div>
+</div>
+
+<!-- ══════════ SLIDE 15 — CIERRE ══════════ -->
+<div class="slide s15">
+  <!-- Draftea D Logo — embedded PNG -->
+  <img src="data:image/png;base64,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" class="cl-logo" width="100" height="115" alt="Draftea Logo"
+       style="filter:drop-shadow(0 0 32px rgba(200,0,255,0.9));display:block;" />
+  <div class="cl-title">¡LISTO PARA</div>
+  <div class="cl-sub">DRAFTEAR!</div>
+  <p class="cl-desc">Tenés todo lo que necesitás para arrancar. Recordá que el Hub de Draftea es tu mejor aliado — está disponible en cualquier momento con un solo click.</p>
+  <a href="https://draftacohub.vercel.app/" target="_blank" class="hub-cta">🏠 Ir al Hub de Draftea</a>
+  <div class="cl-links">
+    <a href="https://app.sesamehr.com" target="_blank" class="cl-link">🌱 SesameHR</a>
+    <span class="cl-dot">·</span>
+    <a href="https://slack.com" target="_blank" class="cl-link">💬 Slack</a>
+    <span class="cl-dot">·</span>
+    <a href="https://miro.com" target="_blank" class="cl-link">🗺️ Miro</a>
+    <span class="cl-dot">·</span>
+    <a href="https://www.instagram.com/draftea/" target="_blank" class="cl-link">📸 Instagram</a>
+    <span class="cl-dot">·</span>
+    <a href="https://www.linkedin.com/company/draftea" target="_blank" class="cl-link">💼 LinkedIn</a>
+  </div>
+  <div class="footer-label">People &amp; Culture · 2026</div>
+</div>
+
+<!-- ══════════ NAVIGATION ══════════ -->
+<div class="nav-dots" id="navDots"></div>
+<div class="slide-counter" id="slideCounter">1 / 15</div>
+
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const dotsEl = document.getElementById('navDots');
+const counterEl = document.getElementById('slideCounter');
+let cur = 0;
+const total = slides.length;
+
+slides.forEach((_, i) => {
+  const d = document.createElement('button');
+  d.className = 'nav-dot' + (i === 0 ? ' active' : '');
+  d.setAttribute('aria-label', 'Slide ' + (i + 1));
+  d.onclick = () => goTo(i);
+  dotsEl.appendChild(d);
+});
+
+function goTo(n) {
+  slides[cur].classList.remove('active');
+  dotsEl.children[cur].classList.remove('active');
+  cur = Math.max(0, Math.min(n, total - 1));
+  slides[cur].classList.add('active');
+  dotsEl.children[cur].classList.add('active');
+  counterEl.textContent = (cur + 1) + ' / ' + total;
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+    e.preventDefault(); goTo(cur + 1);
+  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+    e.preventDefault(); goTo(cur - 1);
+  } else if (e.key === 'Home') {
+    e.preventDefault(); goTo(0);
+  } else if (e.key === 'End') {
+    e.preventDefault(); goTo(total - 1);
+  }
+});
+
+document.querySelector('.deck').addEventListener('click', e => {
+  if (e.target.tagName === 'A' || e.target.closest('a')) return;
+  if (e.target.classList.contains('nav-dot')) return;
+  if (e.clientX > window.innerWidth * 0.7) goTo(cur + 1);
+  else if (e.clientX < window.innerWidth * 0.3) goTo(cur - 1);
+});
+</script>
+</body>
+</html>
